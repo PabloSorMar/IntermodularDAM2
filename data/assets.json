@@ -1,0 +1,66 @@
+[
+  {
+    "nombre": "API de pagos",
+    "tipo": "API REST",
+    "responsable": "Equipo Pagos",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "HostingSur S.L."
+  },
+  {
+    "nombre": "Servidor de aplicaciones Core",
+    "tipo": "Servidor de aplicaciones",
+    "responsable": "Equipo Arquitectura Java",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "CloudFin Ibérica S.A."
+  },
+  {
+    "nombre": "Base de datos PostgreSQL Clientes",
+    "tipo": "Base de datos",
+    "responsable": "Equipo Datos",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "DataVault Managed DB S.L."
+  },
+  {
+    "nombre": "Portal Web Banca Online",
+    "tipo": "Aplicación web SPA",
+    "responsable": "Equipo Canales Digitales",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "CloudFin Ibérica S.A."
+  },
+  {
+    "nombre": "Reverse Proxy Nginx",
+    "tipo": "Gateway / Proxy",
+    "responsable": "Equipo Infraestructura",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "NetShield Edge S.L."
+  },
+  {
+    "nombre": "Servicio de Autenticación SSO",
+    "tipo": "Servicio de identidad",
+    "responsable": "Equipo Seguridad",
+    "entorno": "PRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "AuthCore Identity S.L."
+  },
+  {
+    "nombre": "Entorno Preproducción Core",
+    "tipo": "Servidor de aplicaciones",
+    "responsable": "Equipo QA",
+    "entorno": "PREPRODUCCION",
+    "estado": "ACTIVO",
+    "nombre_proveedor": "CloudFin Ibérica S.A."
+  },
+  {
+    "nombre": "Módulo de Informes Legacy",
+    "tipo": "Servicio interno",
+    "responsable": "Equipo BI",
+    "entorno": "DESARROLLO",
+    "estado": "INACTIVO",
+    "nombre_proveedor": "HostingSur S.L."
+  }
+]

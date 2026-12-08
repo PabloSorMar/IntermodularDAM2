@@ -2,11 +2,11 @@
 -- VulnFollowUp · Esquema simplificado para Supabase / PostgreSQL
 -- ----------------------------------------------------------------------------
 -- Ejecutar completo en el SQL Editor de Supabase.
+-- - Nombres de tablas en inglés (alineados con las rutas REST del apartado 8).
+-- - Nombres de columnas en español (sin tildes ni ñ) y nomenclatura uniforme.
 -- - Usa Supabase Auth (auth.users) enlazado con public.profiles.
 -- - Sin ENUMs ni funciones complejas: solo tablas, PKs, FKs y CHECKs estándar
 --   (100 % compatible con JDBC y JPA/Hibernate en el backend Java).
--- - RLS activado para bloquear acceso anónimo directo; el backend Java accede
---   por JDBC/service_role y controla los permisos de negocio.
 -- ============================================================================
 
 create extension if not exists pgcrypto;
@@ -17,11 +17,11 @@ create extension if not exists pgcrypto;
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   email text unique,
-  full_name text not null default '',
-  role text not null default 'VIEWER'
-    check (role in ('ADMIN', 'ANALYST', 'VIEWER')),
-  active boolean not null default true,
-  created_at timestamptz not null default now()
+  nombre_completo text not null default '',
+  rol text not null default 'VIEWER'
+    check (rol in ('ADMIN', 'ANALYST', 'VIEWER')),
+  activo boolean not null default true,
+  fecha_creacion timestamptz not null default now()
 );
 
 -- ----------------------------------------------------------------------------
@@ -29,14 +29,14 @@ create table if not exists public.profiles (
 -- ----------------------------------------------------------------------------
 create table if not exists public.providers (
   id uuid primary key default gen_random_uuid(),
-  name text not null check (length(trim(name)) > 0),
-  service_description text not null,
-  criticality text not null
-    check (criticality in ('BAJA', 'MEDIA', 'ALTA', 'CRITICA')),
-  contract_reference text,
-  review_date date,
-  contact_info text,
-  created_at timestamptz not null default now()
+  nombre text not null check (length(trim(nombre)) > 0),
+  servicio_prestado text not null,
+  criticidad text not null
+    check (criticidad in ('BAJA', 'MEDIA', 'ALTA', 'CRITICA')),
+  contrato text,
+  fecha_revision date,
+  contacto text,
+  fecha_creacion timestamptz not null default now()
 );
 
 -- ----------------------------------------------------------------------------
@@ -44,53 +44,53 @@ create table if not exists public.providers (
 -- ----------------------------------------------------------------------------
 create table if not exists public.assets (
   id uuid primary key default gen_random_uuid(),
-  name text not null check (length(trim(name)) > 0),
-  asset_type text not null,
-  owner_name text not null check (length(trim(owner_name)) > 0),
-  environment text not null
-    check (environment in ('PRODUCCION', 'PREPRODUCCION', 'DESARROLLO', 'PRUEBAS')),
-  status text not null default 'ACTIVO'
-    check (status in ('ACTIVO', 'INACTIVO')),
-  provider_id uuid references public.providers (id) on delete set null,
-  created_at timestamptz not null default now()
+  nombre text not null check (length(trim(nombre)) > 0),
+  tipo text not null,
+  responsable text not null check (length(trim(responsable)) > 0),
+  entorno text not null
+    check (entorno in ('PRODUCCION', 'PREPRODUCCION', 'DESARROLLO', 'PRUEBAS')),
+  estado text not null default 'ACTIVO'
+    check (estado in ('ACTIVO', 'INACTIVO')),
+  proveedor_id uuid references public.providers (id) on delete set null,
+  fecha_creacion timestamptz not null default now()
 );
 
 -- ----------------------------------------------------------------------------
--- 4. VULNERABILIDADES (con validación CVSS y columna version para concurrencia)
+-- 4. VULNERABILIDADES (validación CVSS y columna version para concurrencia)
 -- ----------------------------------------------------------------------------
 create table if not exists public.vulnerabilities (
   id uuid primary key default gen_random_uuid(),
-  identifier text not null unique check (length(trim(identifier)) > 0),
-  title text not null check (length(trim(title)) > 0),
-  description text not null,
-  reference_links text,
-  status text not null default 'ABIERTA'
-    check (status in ('ABIERTA', 'PENDIENTE_REMEDIACION', 'RESUELTA', 'CERRADA')),
-  cvss_version text not null
-    check (cvss_version in ('3.1', '4.0')),
-  cvss_vector text not null,
-  base_score numeric(3, 1) not null
-    check (base_score >= 0 and base_score <= 10),
-  severity text not null
-    check (severity in ('NINGUNA', 'BAJA', 'MEDIA', 'ALTA', 'CRITICA')),
-  owner_id uuid references public.profiles (id) on delete set null,
-  target_date date,
+  identificador text not null unique check (length(trim(identificador)) > 0),
+  titulo text not null check (length(trim(titulo)) > 0),
+  descripcion text not null,
+  referencias text,
+  estado text not null default 'ABIERTA'
+    check (estado in ('ABIERTA', 'PENDIENTE_REMEDIACION', 'RESUELTA', 'CERRADA')),
+  version_cvss text not null
+    check (version_cvss in ('3.1', '4.0')),
+  vector_cvss text not null,
+  puntuacion_base numeric(3, 1) not null
+    check (puntuacion_base >= 0 and puntuacion_base <= 10),
+  severidad text not null
+    check (severidad in ('NINGUNA', 'BAJA', 'MEDIA', 'ALTA', 'CRITICA')),
+  responsable_id uuid references public.profiles (id) on delete set null,
+  fecha_objetivo date,
   version integer not null default 0,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
+  fecha_creacion timestamptz not null default now(),
+  fecha_actualizacion timestamptz not null default now(),
 
   -- Coherencia entre versión CVSS y prefijo del vector
   constraint chk_vuln_vector_version check (
-    (cvss_version = '3.1' and cvss_vector like 'CVSS:3.1/%')
-    or (cvss_version = '4.0' and cvss_vector like 'CVSS:4.0/%')
+    (version_cvss = '3.1' and vector_cvss like 'CVSS:3.1/%')
+    or (version_cvss = '4.0' and vector_cvss like 'CVSS:4.0/%')
   ),
   -- Coherencia entre puntuación Base y severidad cualitativa (Tabla 2 del enunciado)
-  constraint chk_vuln_score_severity check (
-    (base_score = 0 and severity = 'NINGUNA')
-    or (base_score > 0 and base_score < 4 and severity = 'BAJA')
-    or (base_score >= 4 and base_score < 7 and severity = 'MEDIA')
-    or (base_score >= 7 and base_score < 9 and severity = 'ALTA')
-    or (base_score >= 9 and base_score <= 10 and severity = 'CRITICA')
+  constraint chk_vuln_puntuacion_severidad check (
+    (puntuacion_base = 0 and severidad = 'NINGUNA')
+    or (puntuacion_base > 0 and puntuacion_base < 4 and severidad = 'BAJA')
+    or (puntuacion_base >= 4 and puntuacion_base < 7 and severidad = 'MEDIA')
+    or (puntuacion_base >= 7 and puntuacion_base < 9 and severidad = 'ALTA')
+    or (puntuacion_base >= 9 and puntuacion_base <= 10 and severidad = 'CRITICA')
   )
 );
 
@@ -98,9 +98,9 @@ create table if not exists public.vulnerabilities (
 -- 5. RELACIÓN N:M ENTRE VULNERABILIDADES Y ACTIVOS
 -- ----------------------------------------------------------------------------
 create table if not exists public.vulnerability_assets (
-  vulnerability_id uuid not null references public.vulnerabilities (id) on delete cascade,
-  asset_id uuid not null references public.assets (id) on delete cascade,
-  primary key (vulnerability_id, asset_id)
+  vulnerabilidad_id uuid not null references public.vulnerabilities (id) on delete cascade,
+  activo_id uuid not null references public.assets (id) on delete cascade,
+  primary key (vulnerabilidad_id, activo_id)
 );
 
 -- ----------------------------------------------------------------------------
@@ -108,24 +108,24 @@ create table if not exists public.vulnerability_assets (
 -- ----------------------------------------------------------------------------
 create table if not exists public.vulnerability_assessments (
   id uuid primary key default gen_random_uuid(),
-  vulnerability_id uuid not null references public.vulnerabilities (id) on delete cascade,
-  cvss_version text not null check (cvss_version in ('3.1', '4.0')),
-  cvss_vector text not null,
-  base_score numeric(3, 1) not null check (base_score >= 0 and base_score <= 10),
-  severity text not null check (severity in ('NINGUNA', 'BAJA', 'MEDIA', 'ALTA', 'CRITICA')),
-  assessed_by uuid references public.profiles (id) on delete set null,
-  assessed_at timestamptz not null default now(),
+  vulnerabilidad_id uuid not null references public.vulnerabilities (id) on delete cascade,
+  version_cvss text not null check (version_cvss in ('3.1', '4.0')),
+  vector_cvss text not null,
+  puntuacion_base numeric(3, 1) not null check (puntuacion_base >= 0 and puntuacion_base <= 10),
+  severidad text not null check (severidad in ('NINGUNA', 'BAJA', 'MEDIA', 'ALTA', 'CRITICA')),
+  evaluado_por uuid references public.profiles (id) on delete set null,
+  fecha_valoracion timestamptz not null default now(),
 
-  constraint chk_assess_vector_version check (
-    (cvss_version = '3.1' and cvss_vector like 'CVSS:3.1/%')
-    or (cvss_version = '4.0' and cvss_vector like 'CVSS:4.0/%')
+  constraint chk_eval_vector_version check (
+    (version_cvss = '3.1' and vector_cvss like 'CVSS:3.1/%')
+    or (version_cvss = '4.0' and vector_cvss like 'CVSS:4.0/%')
   ),
-  constraint chk_assess_score_severity check (
-    (base_score = 0 and severity = 'NINGUNA')
-    or (base_score > 0 and base_score < 4 and severity = 'BAJA')
-    or (base_score >= 4 and base_score < 7 and severity = 'MEDIA')
-    or (base_score >= 7 and base_score < 9 and severity = 'ALTA')
-    or (base_score >= 9 and base_score <= 10 and severity = 'CRITICA')
+  constraint chk_eval_puntuacion_severidad check (
+    (puntuacion_base = 0 and severidad = 'NINGUNA')
+    or (puntuacion_base > 0 and puntuacion_base < 4 and severidad = 'BAJA')
+    or (puntuacion_base >= 4 and puntuacion_base < 7 and severidad = 'MEDIA')
+    or (puntuacion_base >= 7 and puntuacion_base < 9 and severidad = 'ALTA')
+    or (puntuacion_base >= 9 and puntuacion_base <= 10 and severidad = 'CRITICA')
   )
 );
 
@@ -134,13 +134,13 @@ create table if not exists public.vulnerability_assessments (
 -- ----------------------------------------------------------------------------
 create table if not exists public.remediation_events (
   id uuid primary key default gen_random_uuid(),
-  vulnerability_id uuid not null references public.vulnerabilities (id) on delete cascade,
-  author_id uuid references public.profiles (id) on delete set null,
-  old_status text check (old_status in ('ABIERTA', 'PENDIENTE_REMEDIACION', 'RESUELTA', 'CERRADA')),
-  new_status text not null check (new_status in ('ABIERTA', 'PENDIENTE_REMEDIACION', 'RESUELTA', 'CERRADA')),
-  comment_text text,
-  evidence_text text,
-  created_at timestamptz not null default now()
+  vulnerabilidad_id uuid not null references public.vulnerabilities (id) on delete cascade,
+  autor_id uuid references public.profiles (id) on delete set null,
+  estado_anterior text check (estado_anterior in ('ABIERTA', 'PENDIENTE_REMEDIACION', 'RESUELTA', 'CERRADA')),
+  estado_nuevo text not null check (estado_nuevo in ('ABIERTA', 'PENDIENTE_REMEDIACION', 'RESUELTA', 'CERRADA')),
+  comentario text,
+  evidencia text,
+  fecha_creacion timestamptz not null default now()
 );
 
 -- ----------------------------------------------------------------------------
@@ -148,12 +148,12 @@ create table if not exists public.remediation_events (
 -- ----------------------------------------------------------------------------
 create table if not exists public.audit_log (
   id bigserial primary key,
-  actor_id uuid references public.profiles (id) on delete set null,
-  action text not null,
-  entity_type text not null,
-  entity_id text,
-  detail jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now()
+  usuario_id uuid references public.profiles (id) on delete set null,
+  accion text not null,
+  tipo_entidad text not null,
+  entidad_id text,
+  detalle jsonb not null default '{}'::jsonb,
+  fecha_creacion timestamptz not null default now()
 );
 
 -- ----------------------------------------------------------------------------
@@ -167,11 +167,11 @@ security definer
 set search_path = public
 as $$
 begin
-  insert into public.profiles (id, email, full_name, role)
+  insert into public.profiles (id, email, nombre_completo, rol)
   values (
     new.id,
     new.email,
-    coalesce(new.raw_user_meta_data ->> 'full_name', split_part(coalesce(new.email, ''), '@', 1)),
+    coalesce(new.raw_user_meta_data ->> 'nombre_completo', split_part(coalesce(new.email, ''), '@', 1)),
     'VIEWER'
   )
   on conflict (id) do nothing;
@@ -183,6 +183,16 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
 after insert on auth.users
 for each row execute function public.handle_new_user();
+
+-- Sincroniza en public.profiles cualquier usuario que ya existiera en auth.users
+insert into public.profiles (id, email, nombre_completo, rol)
+select
+  u.id,
+  u.email,
+  coalesce(u.raw_user_meta_data ->> 'nombre_completo', split_part(coalesce(u.email, ''), '@', 1)),
+  'VIEWER'
+from auth.users u
+on conflict (id) do nothing;
 
 -- ----------------------------------------------------------------------------
 -- 10. SEGURIDAD MÍNIMA DE SUPABASE (RLS)

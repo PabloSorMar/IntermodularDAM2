@@ -1,96 +1,96 @@
 export type AppRole = 'ADMIN' | 'ANALYST' | 'VIEWER';
 
-export type AssetStatus = 'ACTIVO' | 'INACTIVO';
+export type EstadoActivo = 'ACTIVO' | 'INACTIVO';
 
-export type AssetEnvironment = 'PRODUCCION' | 'PREPRODUCCION' | 'DESARROLLO' | 'PRUEBAS';
+export type EntornoActivo = 'PRODUCCION' | 'PREPRODUCCION' | 'DESARROLLO' | 'PRUEBAS';
 
-export type VulnerabilityStatus = 'ABIERTA' | 'PENDIENTE_REMEDIACION' | 'RESUELTA' | 'CERRADA';
+export type EstadoVulnerabilidad = 'ABIERTA' | 'PENDIENTE_REMEDIACION' | 'RESUELTA' | 'CERRADA';
 
-export type Severity = 'NINGUNA' | 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+export type Severidad = 'NINGUNA' | 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
 
-export type CriticalityLevel = 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+export type NivelCriticidad = 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
 
-export type CvssVersion = '3.1' | '4.0';
+export type VersionCvss = '3.1' | '4.0';
 
-export interface UserProfile {
+export interface PerfilUsuario {
   id: string;
   email: string | null;
-  full_name: string;
-  role: AppRole;
-  active: boolean;
-  created_at: string;
+  nombre_completo: string;
+  rol: AppRole;
+  activo: boolean;
+  fecha_creacion: string;
 }
 
-export interface Provider {
+export interface Proveedor {
   id: string;
-  name: string;
-  service_description: string;
-  criticality: CriticalityLevel;
-  contract_reference: string | null;
-  review_date: string | null;
-  contact_info: string | null;
-  created_at: string;
+  nombre: string;
+  servicio_prestado: string;
+  criticidad: NivelCriticidad;
+  contrato: string | null;
+  fecha_revision: string | null;
+  contacto: string | null;
+  fecha_creacion: string;
 }
 
-export interface Asset {
+export interface Activo {
   id: string;
-  name: string;
-  asset_type: string;
-  owner_name: string;
-  environment: AssetEnvironment;
-  status: AssetStatus;
-  provider_id: string | null;
-  created_at: string;
+  nombre: string;
+  tipo: string;
+  responsable: string;
+  entorno: EntornoActivo;
+  estado: EstadoActivo;
+  proveedor_id: string | null;
+  fecha_creacion: string;
 }
 
-export interface Vulnerability {
+export interface Vulnerabilidad {
   id: string;
-  identifier: string;
-  title: string;
-  description: string;
-  reference_links: string | null;
-  status: VulnerabilityStatus;
-  cvss_version: CvssVersion;
-  cvss_vector: string;
-  base_score: number;
-  severity: Severity;
-  owner_id: string | null;
-  target_date: string | null;
+  identificador: string;
+  titulo: string;
+  descripcion: string;
+  referencias: string | null;
+  estado: EstadoVulnerabilidad;
+  version_cvss: VersionCvss;
+  vector_cvss: string;
+  puntuacion_base: number;
+  severidad: Severidad;
+  responsable_id: string | null;
+  fecha_objetivo: string | null;
   version: number;
-  created_at: string;
-  updated_at: string;
+  fecha_creacion: string;
+  fecha_actualizacion: string;
 }
 
-export interface VulnerabilityAssessment {
+export interface ValoracionCvss {
   id: string;
-  vulnerability_id: string;
-  cvss_version: CvssVersion;
-  cvss_vector: string;
-  base_score: number;
-  severity: Severity;
-  assessed_by: string | null;
-  assessed_at: string;
+  vulnerabilidad_id: string;
+  version_cvss: VersionCvss;
+  vector_cvss: string;
+  puntuacion_base: number;
+  severidad: Severidad;
+  evaluado_por: string | null;
+  fecha_valoracion: string;
 }
 
-export interface RemediationEvent {
+export interface EventoRemediacion {
   id: string;
-  vulnerability_id: string;
-  author_id: string | null;
-  old_status: VulnerabilityStatus | null;
-  new_status: VulnerabilityStatus;
-  comment_text: string | null;
-  evidence_text: string | null;
-  created_at: string;
+  vulnerabilidad_id: string;
+  autor_id: string | null;
+  estado_anterior: EstadoVulnerabilidad | null;
+  estado_nuevo: EstadoVulnerabilidad;
+  comentario: string | null;
+  evidencia: string | null;
+  fecha_creacion: string;
 }
 
-export interface AuditLogEntry {
+export interface RegistroAuditoria {
   id: number;
-  actor_id: string | null;
-  action: string;
-  entity_type: string;
-  entity_id: string | null;
-  detail: Record<string, unknown>;
-  created_at: string;
+  usuario_id: string | null;
+  accion: string;
+  tipo_entidad: string;
+  entidad_id: string | null;
+  detalle: Record<string, unknown>;
+  fecha_creacion: string;
 }
 
 export interface SupabaseHealthResponse {

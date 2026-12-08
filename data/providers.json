@@ -1,0 +1,42 @@
+[
+  {
+    "nombre": "HostingSur S.L.",
+    "servicio_prestado": "Alojamiento gestionado de pasarela y API de pagos financieros",
+    "criticidad": "CRITICA",
+    "contrato": "DORA-2026-HS-001",
+    "fecha_revision": "2027-03-15",
+    "contacto": "seguridad@hostingsur.example"
+  },
+  {
+    "nombre": "CloudFin Ibérica S.A.",
+    "servicio_prestado": "Plataforma cloud para core bancario y portal de clientes",
+    "criticidad": "ALTA",
+    "contrato": "DORA-2026-CF-014",
+    "fecha_revision": "2026-10-01",
+    "contacto": "operaciones@cloudfin.example"
+  },
+  {
+    "nombre": "DataVault Managed DB S.L.",
+    "servicio_prestado": "Servicio gestionado de bases de datos PostgreSQL y réplicas de respaldo",
+    "criticidad": "CRITICA",
+    "contrato": "DORA-2026-DV-007",
+    "fecha_revision": "2027-06-30",
+    "contacto": "dba-soporte@datavault.example"
+  },
+  {
+    "nombre": "NetShield Edge S.L.",
+    "servicio_prestado": "Balanceo perimetral, reverse proxy Nginx y mitigación DDoS",
+    "criticidad": "MEDIA",
+    "contrato": "DORA-2026-NS-022",
+    "fecha_revision": "2027-04-20",
+    "contacto": "noc@netshield.example"
+  },
+  {
+    "nombre": "AuthCore Identity S.L.",
+    "servicio_prestado": "Gestión de identidad corporativa, SSO y caché de sesiones",
+    "criticidad": "ALTA",
+    "contrato": "DORA-2026-AC-009",
+    "fecha_revision": "2027-09-01",
+    "contacto": "iam@authcore.example"
+  }
+]
