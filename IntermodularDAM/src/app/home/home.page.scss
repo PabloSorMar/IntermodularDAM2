@@ -1,27 +1,42 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.status-container {
+  max-width: 560px;
+  margin: 24px auto;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.status-description {
+  margin: 0 0 16px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
-#container a {
-  text-decoration: none;
+.status-label {
+  font-weight: 600;
+}
+
+.status-message {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.config-list {
+  margin: 0 0 16px;
+
+  dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-top: 8px;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: 0.85rem;
+  }
 }

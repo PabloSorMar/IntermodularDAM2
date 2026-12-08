@@ -10,8 +10,24 @@
 # Node modules and dependency files
 /node_modules/
 
-# Environment files
-/.env
+# Environment and secret files (never commit real credentials)
+.env
+.env.*
+!.env.example
+backend/**/application-local.properties
+backend/**/application-local.yml
+
+# Java / Backend build outputs
+backend/target/
+backend/build/
+backend/.gradle/
+*.class
+*.jar
+*.war
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # Angular CLI and build artefacts
 /.angular-cli.json

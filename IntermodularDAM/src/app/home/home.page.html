@@ -1,21 +1,54 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>VulnFollowUp</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="ion-padding">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">VulnFollowUp</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+  <main id="container" class="status-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Proyecto Intermodular · 2.º DAM</ion-card-subtitle>
+        <ion-card-title>Estado del entorno</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="status-description">
+          Plataforma defensiva para gestionar y priorizar vulnerabilidades bajo el marco DORA.
+        </p>
+
+        <div class="status-row" aria-live="polite">
+          <span class="status-label">Conexión Supabase:</span>
+          @if (isChecking()) {
+          <ion-spinner name="crescent" aria-label="Comprobando conexión"></ion-spinner>
+          } @else if (connection()?.connected) {
+          <ion-badge color="success">Conectado</ion-badge>
+          } @else {
+          <ion-badge color="danger">Sin conexión</ion-badge>
+          }
+        </div>
+
+        @if (connection(); as result) {
+        <p class="status-message">{{ result.message }}</p>
+        }
+
+        <dl class="config-list">
+          <dt>Proyecto Supabase</dt>
+          <dd>{{ supabaseUrl }}</dd>
+          <dt>Backend REST</dt>
+          <dd>{{ apiBaseUrl }}</dd>
+        </dl>
+
+        <ion-button expand="block" fill="outline" [disabled]="isChecking()" (click)="verifyConnection()">
+          Comprobar conexión
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </main>
 </ion-content>
