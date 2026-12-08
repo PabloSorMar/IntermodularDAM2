@@ -1,0 +1,49 @@
+.login-container {
+  max-width: 440px;
+  margin: 32px auto;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.submit-btn {
+  margin-top: 8px;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.result-success {
+  background: rgba(45, 211, 111, 0.12);
+  border-color: var(--ion-color-success);
+}
+
+.result-error {
+  background: rgba(235, 68, 90, 0.12);
+  border-color: var(--ion-color-danger);
+}
+
+.result-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.result-detail {
+  margin: 0 0 8px;
+}
+
+.role-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logout-btn {
+  margin-top: 4px;
+}
