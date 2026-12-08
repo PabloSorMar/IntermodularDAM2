@@ -1,0 +1,67 @@
+[
+  {
+    "identificador": "VFU-TEST-OK-001",
+    "titulo": "Registro válido previo al fallo para comprobar rollback",
+    "descripcion": "Este registro es válido y NO debe quedar guardado en base de datos cuando falle la transacción de importación.",
+    "referencias": "https://www.first.org/cvss/calculator/3.1",
+    "estado": "ABIERTA",
+    "version_cvss": "3.1",
+    "vector_cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "puntuacion_base": 7.5,
+    "severidad": "ALTA",
+    "activos_afectados": ["API de pagos"],
+    "fecha_objetivo": "2027-01-30"
+  },
+  {
+    "identificador": "VFU-ERR-VERSION-VECTOR",
+    "titulo": "Error: versión CVSS 4.0 con vector 3.1",
+    "descripcion": "Caso de prueba del enunciado (pág. 4): declara versión 4.0 pero el vector empieza por CVSS:3.1.",
+    "referencias": "https://www.first.org/cvss/calculator/4.0",
+    "estado": "ABIERTA",
+    "version_cvss": "4.0",
+    "vector_cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "puntuacion_base": 9.8,
+    "severidad": "CRITICA",
+    "activos_afectados": ["API de pagos"],
+    "fecha_objetivo": "2027-01-30"
+  },
+  {
+    "identificador": "VFU-ERR-SCORE-SEVERITY",
+    "titulo": "Error: severidad BAJA con puntuación 9.8",
+    "descripcion": "Caso de prueba del enunciado (pág. 4): incoherencia entre puntuacion_base 9.8 y severidad BAJA.",
+    "referencias": "https://www.first.org/cvss/calculator/3.1",
+    "estado": "ABIERTA",
+    "version_cvss": "3.1",
+    "vector_cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "puntuacion_base": 9.8,
+    "severidad": "BAJA",
+    "activos_afectados": ["API de pagos"],
+    "fecha_objetivo": "2027-01-30"
+  },
+  {
+    "identificador": "VFU-ERR-SCORE-RANGE",
+    "titulo": "Error: puntuación Base fuera de rango (12.5)",
+    "descripcion": "La puntuación Base CVSS debe estar entre 0.0 y 10.0.",
+    "referencias": "https://www.first.org/cvss/calculator/3.1",
+    "estado": "ABIERTA",
+    "version_cvss": "3.1",
+    "vector_cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "puntuacion_base": 12.5,
+    "severidad": "CRITICA",
+    "activos_afectados": ["API de pagos"],
+    "fecha_objetivo": "2027-01-30"
+  },
+  {
+    "identificador": "VFU-ERR-UNKNOWN-ASSET",
+    "titulo": "Error: activo afectado inexistente",
+    "descripcion": "Referencia a un activo que no existe en la tabla public.assets.",
+    "referencias": "https://www.first.org/cvss/calculator/3.1",
+    "estado": "ABIERTA",
+    "version_cvss": "3.1",
+    "vector_cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+    "puntuacion_base": 5.4,
+    "severidad": "MEDIA",
+    "activos_afectados": ["Activo Inexistente 999"],
+    "fecha_objetivo": "2027-01-30"
+  }
+]
