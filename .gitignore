@@ -17,10 +17,13 @@
 backend/**/application-local.properties
 backend/**/application-local.yml
 
-# Java / Backend build outputs
+# Java / Backend build outputs and local SSL certificates
 backend/target/
 backend/build/
 backend/.gradle/
+backend/certs/
+*.p12
+*.jks
 *.class
 *.jar
 *.war

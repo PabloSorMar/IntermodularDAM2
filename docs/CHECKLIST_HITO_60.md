@@ -1,0 +1,57 @@
+# Checklist · Hito Entrega Parcial (60 %) — VulnFollowUp
+
+> Objetivo: alcanzar un mínimo del 60 % del proyecto intermodular con arquitectura servidor y modelo de datos estables y verificables.
+
+---
+
+## A. Arquitectura, Persistencia y Datos (Acceso a Datos)
+
+- [x] **Diagrama Entidad-Relación actualizado**: [`database/ER_DIAGRAM.md`](../database/ER_DIAGRAM.md)
+- [x] **Scripts SQL reproducibles**: [`database/001_supabase_schema.sql`](../database/001_supabase_schema.sql) y [`database/002_seed_initial_data.sql`](../database/002_seed_initial_data.sql)
+- [ ] Incluir/vincular `schema.sql` y `data.sql` estándar en el backend Spring Boot
+- [ ] **Arquitectura por capas en Spring Boot**:
+  - [ ] Controladores REST
+  - [ ] Servicios de negocio
+  - [ ] Capa de acceso a datos con **Repositorios JPA/Hibernate**
+  - [ ] Capa de acceso a datos con **DAO JDBC**
+  - [ ] Entidades y DTOs
+- [x] **Configuración externalizada sin credenciales en Git**: [`.env.example`](../.env.example) + `.env` ignorado en [`.gitignore`](../.gitignore)
+- [ ] **Importación JSON transaccional**:
+  - [x] Fichero válido con ≥20 vulnerabilidades reales ([`data/vulnerabilities.json`](../data/vulnerabilities.json), 25 CVE)
+  - [x] Fichero erróneo para probar rollback ([`data/vulnerabilities_invalid.json`](../data/vulnerabilities_invalid.json))
+  - [ ] Endpoint/proceso de importación con validación de integridad, **rollback transaccional completo** ante cualquier fallo e informe claro de errores
+
+---
+
+## B. API REST, Seguridad y Concurrencia (PSP)
+
+- [x] **Servicio REST en Spring Boot operando sobre HTTPS (SSL)** con certificado local configurado (Spring Boot 4.2.0 + `backend/run.ps1`, keystore `.p12` ignorado por Git)
+- [ ] **Endpoints operativos**:
+  - [x] `POST /api/auth/login` y `GET /api/health` (en Spring Boot)
+  - [ ] Gestión de activos (`GET/POST/PUT/PATCH /api/assets`)
+  - [ ] Gestión completa de vulnerabilidades (`GET/POST /api/vulnerabilities`, `GET /api/vulnerabilities/{id}`, `PATCH /api/vulnerabilities/{id}/status`, `POST /api/vulnerabilities/{id}/assessment`)
+  - [ ] Dashboard (`GET /api/dashboard/summary`) y Proveedores (`GET/POST /api/providers`)
+- [ ] **Seguridad RBAC**:
+  - [x] Contraseñas almacenadas con hash seguro (`bcrypt` + salt en Supabase Auth)
+  - [ ] Control de acceso por roles (`ADMIN`, `ANALYST`, `VIEWER`) verificado en servidor en todos los endpoints
+- [ ] **Concurrencia**:
+  - [ ] Ejecución asíncrona en segundo plano con `ExecutorService` (importación JSON / informes)
+  - [ ] Protección documentada de al menos un recurso compartido frente a condiciones de carrera (`synchronized`, `ReentrantLock`, `java.util.concurrent` / atómicos o control optimista)
+- [ ] **Especificación de Casos de Uso y Diagramas de Flujo**:
+  - [ ] Especificación detallada de CU1–CU5 (actores, precondiciones, flujo principal, flujos alternativos y postcondiciones)
+  - [ ] Diagramas de flujo / actividad / secuencia obligatorios mostrando lógica de negocio, validaciones y manejo de errores
+
+---
+
+## C. Pruebas y Avance Intermodular
+
+- [ ] **Colección de Postman exportada** en `docs/api/`:
+  - [ ] Login con los 3 roles (`ADMIN`, `ANALYST`, `VIEWER`)
+  - [ ] Alta y filtrado de activos y vulnerabilidades
+  - [ ] Importación JSON (válida y errónea con rollback)
+  - [ ] Rechazo de peticiones no autorizadas (`401`/`403`) y datos inválidos (`400`)
+- [ ] **Avance de clientes**:
+  - [x] Esqueleto funcional del cliente web/escritorio Ionic Angular con conexión inicial y login contra `/api/auth/login` *(actualizar a HTTPS al activar SSL)*
+  - [ ] Esqueleto funcional de la aplicación móvil Android (conexión inicial y login contra la API)
+- [ ] **Diseño UI/UX**: prototipo navegable o wireframes en **Figma** de las pantallas principales de la aplicación móvil
+- [ ] **Borradores estructurados de módulos transversales** (`docs/english/`, `docs/ipe/`, `docs/sge/`, `docs/digitalizacion/`, `docs/sostenibilidad/`)
