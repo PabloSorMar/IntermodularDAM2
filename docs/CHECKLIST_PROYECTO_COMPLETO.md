@@ -30,42 +30,42 @@
 ## 2. Backend Spring Boot + Persistencia en Supabase (AD + PSP + SGE)
 
 ### 2.1. Acceso a Datos (AD)
-- [ ] Capa de persistencia separada por capas en Spring Boot con **Repositorios JPA/Hibernate y DAO JDBC** conectada a Supabase (PostgreSQL)
+- [x] Capa de persistencia separada por capas en Spring Boot con **Repositorios JPA/Hibernate y DAO JDBC** conectada a Supabase (PostgreSQL)
 - [x] `schema.sql` y `data.sql` reproducibles en [`backend/src/main/resources/`](../backend/src/main/resources)
-- [ ] CRUD completo de **Activos** (nombre, tipo, responsable, entorno, estado)
-- [ ] CRUD completo de **Vulnerabilidades** con relación **N:M** con activos y tabla de valoraciones CVSS
-- [ ] Validación estricta de coherencia CVSS (`3.1`/`4.0` ↔ prefijo del vector ↔ puntuación `0.0–10.0` ↔ severidad)
-- [ ] **Importador JSON transaccional** (≥20 vulnerabilidades): validación, informe de errores y **rollback completo** si falla un registro
-- [ ] Consultas con **filtros combinados** (severidad, estado, activo, responsable, rango de puntuación) + paginación
-- [ ] Consultas de agregación para el **dashboard** (totales por severidad y estado)
-- [ ] Pruebas automatizadas de integridad e importación (fichero válido y fichero erróneo con rollback)
+- [x] CRUD completo de **Activos** (nombre, tipo, responsable, entorno, estado)
+- [x] CRUD completo de **Vulnerabilidades** con relación **N:M** con activos y tabla de valoraciones CVSS
+- [x] Validación estricta de coherencia CVSS (`3.1`/`4.0` ↔ prefijo del vector ↔ puntuación `0.0–10.0` ↔ severidad)
+- [x] **Importador JSON transaccional** (≥20 vulnerabilidades): validación, informe de errores y **rollback completo** si falla un registro (`VulnerabilityImportJdbcDao`)
+- [x] Consultas con **filtros combinados** (severidad, estado, activo, responsable, rango de puntuación) + paginación
+- [x] Consultas de agregación para el **dashboard** (totales por severidad y estado en `DashboardJdbcDao`)
+- [x] Pruebas automatizadas de integridad e importación (fichero válido y fichero erróneo con rollback)
 
 ### 2.2. Programación de Servicios y Procesos (PSP)
 - [x] Servicio REST en **Spring Boot sobre HTTPS (SSL)** con certificado local configurado ([`backend/`](../backend))
 - [x] Autenticación por token (`POST /api/auth/login` + `GET /api/auth/me`) + control de roles **RBAC en servidor** (`ADMIN`, `ANALYST`, `VIEWER`)
-- [ ] Endpoints REST mínimos operativos:
+- [x] Endpoints REST mínimos operativos:
   - [x] `POST /api/auth/login` (en Spring Boot sobre HTTPS)
-  - [ ] `GET /api/assets` (y creación/edición/desactivación para `ADMIN`/`ANALYST`)
-  - [ ] `GET /api/vulnerabilities` (filtros + paginación)
-  - [ ] `GET /api/vulnerabilities/{id}`
-  - [ ] `POST /api/vulnerabilities` (`ANALYST`/`ADMIN`)
-  - [ ] `PATCH /api/vulnerabilities/{id}/status` (estado, responsable, comentario, evidencia)
-  - [ ] `POST /api/vulnerabilities/{id}/assessment` (valoración CVSS)
-  - [ ] `GET /api/dashboard/summary`
-- [ ] Tareas en segundo plano mediante `ExecutorService` (importación JSON / informes)
-- [ ] Recurso compartido identificado y protegido (`synchronized`, `ReentrantLock`, atómicos o control optimista `version`)
-- [ ] **Prueba de concurrencia reproducible** demostrando pérdida de actualizaciones sin sincronización y su corrección
+  - [x] `GET /api/assets` (y creación/edición/desactivación para `ADMIN`/`ANALYST`)
+  - [x] `GET /api/vulnerabilities` (filtros + paginación)
+  - [x] `GET /api/vulnerabilities/{id}`
+  - [x] `POST /api/vulnerabilities` (`ANALYST`/`ADMIN`)
+  - [x] `PATCH /api/vulnerabilities/{id}/status` (estado, responsable, comentario, evidencia + control optimista `409`)
+  - [x] `POST /api/vulnerabilities/{id}/assessment` (valoración CVSS)
+  - [x] `GET /api/dashboard/summary`
+- [x] Tareas en segundo plano mediante `ExecutorService` (`POST /api/vulnerabilities/import?async=true`)
+- [x] Recurso compartido identificado y protegido (`SharedImportMetrics` con `ReentrantLock` + control optimista `@Version`)
+- [ ] **Prueba de concurrencia reproducible** demostrando pérdida de actualizaciones sin sincronización y su corrección *(protegida ya probada; falta demostración comparativa "sin sincronización" para defensa)*
 - [ ] **Proceso externo con `ProcessBuilder`** para generar informe CSV/HTML (o mantenimiento), capturando salida, código de retorno y errores
-- [ ] Logs de operaciones relevantes, hilos y procesos hijos **sin exponer contraseñas ni tokens completos**
+- [x] Logs de operaciones relevantes, hilos y procesos **sin exponer contraseñas ni tokens completos**
 - [ ] Especificación detallada de **Casos de Uso (CU1–CU5)** + **Diagramas de flujo / secuencia**
 - [ ] Documentación del contrato HTTP/API en inglés (`docs/api/`) + **Colección de Postman exportada**
 
 ### 2.3. Sistemas de Gestión Empresarial (SGE — Proveedores TIC / DORA)
 - [ ] Diagrama de procesos **BPMN** de gestión de proveedores TIC + descripción en `docs/sge/`
-- [ ] Entidad y persistencia de **Proveedor TIC** vinculada a los activos
-- [ ] Endpoints de proveedores respetando roles (`ADMIN` gestiona; `ANALYST`/`VIEWER` consultan): `GET /api/providers`, `POST /api/providers`, `GET /api/providers/{id}/report`
-- [ ] **Regla de negocio**: marcar proveedor **"en riesgo"** si es crítico con vulnerabilidades críticas abiertas o si `fecha_revision` ha vencido
-- [ ] Informe o cuadro de mando por proveedor (vulnerabilidades pendientes, severidad y fecha objetivo)
+- [x] Entidad y persistencia de **Proveedor TIC** vinculada a los activos
+- [x] Endpoints de proveedores respetando roles (`ADMIN` gestiona; `ANALYST`/`VIEWER` consultan): `GET /api/providers`, `POST/PUT /api/providers`, `GET /api/providers/{id}/report`
+- [x] **Regla de negocio**: marcar proveedor **"en riesgo"** si es crítico con vulnerabilidades críticas abiertas o si `fecha_revision` ha vencido
+- [x] Informe o cuadro de mando por proveedor (vulnerabilidades pendientes, severidad y fecha objetivo)
 
 ---
 
