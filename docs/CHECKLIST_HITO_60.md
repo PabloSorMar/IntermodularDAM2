@@ -8,13 +8,13 @@
 
 - [x] **Diagrama Entidad-Relación actualizado**: [`database/ER_DIAGRAM.md`](../database/ER_DIAGRAM.md)
 - [x] **Scripts SQL reproducibles**: [`database/001_supabase_schema.sql`](../database/001_supabase_schema.sql) y [`database/002_seed_initial_data.sql`](../database/002_seed_initial_data.sql)
-- [ ] Incluir/vincular `schema.sql` y `data.sql` estándar en el backend Spring Boot
+- [x] Incluir/vincular `schema.sql` y `data.sql` estándar en el backend Spring Boot ([`schema.sql`](../backend/src/main/resources/schema.sql) y [`data.sql`](../backend/src/main/resources/data.sql))
 - [ ] **Arquitectura por capas en Spring Boot**:
   - [ ] Controladores REST
   - [ ] Servicios de negocio
-  - [ ] Capa de acceso a datos con **Repositorios JPA/Hibernate**
+  - [x] Capa de acceso a datos con **Repositorios JPA/Hibernate** (7 repositorios en `com.vulnfollowup.repository`)
   - [ ] Capa de acceso a datos con **DAO JDBC**
-  - [ ] Entidades y DTOs
+  - [x] Entidades JPA (7 entidades mapeando las 8 tablas + `@Version` + N:M) *(faltan DTOs de negocio en Paso 2.2)*
 - [x] **Configuración externalizada sin credenciales en Git**: [`.env.example`](../.env.example) + `.env` ignorado en [`.gitignore`](../.gitignore)
 - [ ] **Importación JSON transaccional**:
   - [x] Fichero válido con ≥20 vulnerabilidades reales ([`data/vulnerabilities.json`](../data/vulnerabilities.json), 25 CVE)
@@ -31,9 +31,9 @@
   - [ ] Gestión de activos (`GET/POST/PUT/PATCH /api/assets`)
   - [ ] Gestión completa de vulnerabilidades (`GET/POST /api/vulnerabilities`, `GET /api/vulnerabilities/{id}`, `PATCH /api/vulnerabilities/{id}/status`, `POST /api/vulnerabilities/{id}/assessment`)
   - [ ] Dashboard (`GET /api/dashboard/summary`) y Proveedores (`GET/POST /api/providers`)
-- [ ] **Seguridad RBAC**:
+- [x] **Seguridad RBAC**:
   - [x] Contraseñas almacenadas con hash seguro (`bcrypt` + salt en Supabase Auth)
-  - [ ] Control de acceso por roles (`ADMIN`, `ANALYST`, `VIEWER`) verificado en servidor en todos los endpoints
+  - [x] Control de acceso por roles (`ADMIN`, `ANALYST`, `VIEWER`) verificado en servidor en todos los endpoints (`SecurityConfig` + `BearerTokenAuthFilter` + `SupabaseTokenVerifier` + tests `SecurityRbacTests`)
 - [ ] **Concurrencia**:
   - [ ] Ejecución asíncrona en segundo plano con `ExecutorService` (importación JSON / informes)
   - [ ] Protección documentada de al menos un recurso compartido frente a condiciones de carrera (`synchronized`, `ReentrantLock`, `java.util.concurrent` / atómicos o control optimista)
