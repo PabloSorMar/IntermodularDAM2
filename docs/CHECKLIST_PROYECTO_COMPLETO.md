@@ -31,7 +31,7 @@
 
 ### 2.1. Acceso a Datos (AD)
 - [ ] Capa de persistencia separada por capas en Spring Boot con **Repositorios JPA/Hibernate y DAO JDBC** conectada a Supabase (PostgreSQL)
-- [ ] `schema.sql` y `data.sql` reproducibles
+- [x] `schema.sql` y `data.sql` reproducibles en [`backend/src/main/resources/`](../backend/src/main/resources)
 - [ ] CRUD completo de **Activos** (nombre, tipo, responsable, entorno, estado)
 - [ ] CRUD completo de **Vulnerabilidades** con relación **N:M** con activos y tabla de valoraciones CVSS
 - [ ] Validación estricta de coherencia CVSS (`3.1`/`4.0` ↔ prefijo del vector ↔ puntuación `0.0–10.0` ↔ severidad)
@@ -42,7 +42,7 @@
 
 ### 2.2. Programación de Servicios y Procesos (PSP)
 - [x] Servicio REST en **Spring Boot sobre HTTPS (SSL)** con certificado local configurado ([`backend/`](../backend))
-- [ ] Autenticación por token (`POST /api/auth/login`) + control de roles **RBAC en servidor** (`ADMIN`, `ANALYST`, `VIEWER`)
+- [x] Autenticación por token (`POST /api/auth/login` + `GET /api/auth/me`) + control de roles **RBAC en servidor** (`ADMIN`, `ANALYST`, `VIEWER`)
 - [ ] Endpoints REST mínimos operativos:
   - [x] `POST /api/auth/login` (en Spring Boot sobre HTTPS)
   - [ ] `GET /api/assets` (y creación/edición/desactivación para `ADMIN`/`ANALYST`)

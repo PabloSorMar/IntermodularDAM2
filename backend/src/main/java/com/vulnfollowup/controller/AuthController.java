@@ -1,10 +1,15 @@
 package com.vulnfollowup.controller;
 
+import com.vulnfollowup.entity.ProfileEntity;
+import com.vulnfollowup.repository.ProfileRepository;
+import com.vulnfollowup.security.AuthenticatedUser;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -12,6 +17,8 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,14 +38,31 @@ public class AuthController {
 
   private final String supabaseUrl;
   private final String supabaseKey;
+  private final ProfileRepository profileRepository;
   private final RestClient restClient;
 
   public AuthController(
       @Value("${app.supabase.url:}") String supabaseUrl,
-      @Value("${app.supabase.publishable-key:}") String supabaseKey) {
+      @Value("${app.supabase.publishable-key:}") String supabaseKey,
+      ProfileRepository profileRepository) {
     this.supabaseUrl = supabaseUrl.replaceAll("/+$", "");
     this.supabaseKey = supabaseKey;
+    this.profileRepository = profileRepository;
     this.restClient = RestClient.create();
+  }
+
+  @GetMapping("/me")
+  public ResponseEntity<Map<String, Object>> me(@AuthenticationPrincipal AuthenticatedUser user) {
+    if (user == null) {
+      return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+          .body(Map.of("autenticado", false, "mensaje", "Sesión no autenticada."));
+    }
+    Map<String, Object> usuario = new LinkedHashMap<>();
+    usuario.put("id", user.id().toString());
+    usuario.put("email", user.email());
+    usuario.put("nombre_completo", user.nombreCompleto());
+    usuario.put("rol", user.rol());
+    return ResponseEntity.ok(Map.of("autenticado", true, "usuario", usuario));
   }
 
   @PostMapping("/login")
@@ -91,7 +115,7 @@ public class AuthController {
         }
       }
 
-      ProfileInfo profile = fetchProfile(accessToken, userId, userEmail);
+      ProfileInfo profile = resolveProfile(accessToken, userId, userEmail);
       LOGGER.info("Login correcto: {} [{}]", userEmail, profile.rol());
 
       Map<String, Object> usuario = new LinkedHashMap<>();
@@ -124,12 +148,28 @@ public class AuthController {
     }
   }
 
-  private ProfileInfo fetchProfile(String accessToken, String userId, String fallbackEmail) {
+  private ProfileInfo resolveProfile(String accessToken, String userId, String fallbackEmail) {
     String defaultName =
         fallbackEmail.contains("@")
             ? fallbackEmail.substring(0, fallbackEmail.indexOf('@'))
             : fallbackEmail;
 
+    // 1. Consulta directa vía repositorio JPA (PostgreSQL)
+    if (!isBlank(userId)) {
+      try {
+        Optional<ProfileEntity> fromDb = profileRepository.findById(UUID.fromString(userId));
+        if (fromDb.isPresent()) {
+          ProfileEntity p = fromDb.get();
+          return new ProfileInfo(
+              isBlank(p.getNombreCompleto()) ? defaultName : p.getNombreCompleto(),
+              isBlank(p.getRol()) ? "VIEWER" : p.getRol());
+        }
+      } catch (Exception ex) {
+        LOGGER.debug("Fallback a REST profiles: {}", ex.getMessage());
+      }
+    }
+
+    // 2. Fallback por REST con el token del usuario si la fila aún no se leyó por JPA
     if (isBlank(userId) || isBlank(accessToken)) {
       return new ProfileInfo(defaultName, "VIEWER");
     }
@@ -145,20 +185,12 @@ public class AuthController {
               .retrieve()
               .body(LIST_OF_MAPS_TYPE);
 
-      if (rows == null || rows.isEmpty()) {
-        LOGGER.warn("No se encontró fila en public.profiles para userId={}", userId);
-        return new ProfileInfo(defaultName, "VIEWER");
+      if (rows != null && !rows.isEmpty()) {
+        Map<String, Object> row = rows.getFirst();
+        String nombre = firstNonBlank(row.get("nombre_completo"), row.get("full_name"), defaultName);
+        String rol = firstNonBlank(row.get("rol"), row.get("role"), "VIEWER");
+        return new ProfileInfo(nombre, rol);
       }
-
-      Map<String, Object> row = rows.getFirst();
-      String nombre = firstNonBlank(row.get("nombre_completo"), row.get("full_name"), defaultName);
-      String rol = firstNonBlank(row.get("rol"), row.get("role"), "VIEWER");
-      return new ProfileInfo(nombre, rol);
-    } catch (RestClientResponseException ex) {
-      LOGGER.warn(
-          "Error leyendo public.profiles (HTTP {}): {}",
-          ex.getStatusCode().value(),
-          ex.getResponseBodyAsString());
     } catch (Exception ex) {
       LOGGER.warn("Error leyendo public.profiles: {}", ex.getMessage());
     }
