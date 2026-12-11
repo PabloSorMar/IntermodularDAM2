@@ -53,7 +53,7 @@
 - [x] **Avance de clientes**:
   - [x] Esqueleto funcional del cliente web/escritorio Ionic Angular con conexión inicial y login contra `/api/auth/login` *(actualizar a HTTPS al activar SSL)*
   - [x] Esqueleto Android Capacitor, login contra API y proyecto nativo en [`IntermodularDAM/android/`](../IntermodularDAM/android/) (URL nativa configurable; requiere certificado HTTPS válido y entorno Android para ejecutar)
-- [x] **Diseño UI/UX**: [prototipo móvil navegable](./ui/prototipo-movil.html) (navegación local con datos sintéticos) y [wireframes SVG](./ui/wireframes-movil.svg) importables en Figma
+- [x] **Diseño UI/UX**: [wireframes y prototipo en Figma](https://www.figma.com/design/qlrwnw0SdEnFA3JtQm6Bqx/VulnFollowUp---Wireframes-M%C3%B3vil?node-id=0-1&t=ARdLBDZDvTyEJ1ZQ-1), [prototipo móvil navegable](./ui/prototipo-movil.html) (navegación local con datos sintéticos) y [wireframes SVG](./ui/wireframes-movil.svg) ([`docs/ui/README.md`](./ui/README.md))
 - [x] **Borradores estructurados de módulos transversales**:
   - [x] Inglés: [`english/PROJECT_BRIEF.md`](./english/PROJECT_BRIEF.md)
   - [x] IPE: [`ipe/PLAN_EMPRESA_BORRADOR.md`](./ipe/PLAN_EMPRESA_BORRADOR.md)

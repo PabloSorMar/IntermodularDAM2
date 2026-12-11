@@ -102,7 +102,7 @@
 ## 5. Módulos Transversales (`docs/`)
 
 ### 5.1. Ampliación de Inglés (`docs/english/` y raíz)
-- [ ] [`README.md`](../README.md) completo **en inglés** (arquitectura, requisitos, instalación, configuración, uso y usuarios de prueba)
+- [x] [`README.md`](../README.md) completo **en inglés** (arquitectura, requisitos, instalación, configuración, uso y usuarios de prueba) *(revisar manualmente y completar nombres del equipo)*
 - [ ] **Glosario técnico bilingüe** (inglés–español, ≥30 términos)
 - [ ] **Executive summary** en inglés (1 página) para el responsable de riesgos del cliente
 - [ ] Recursos de interfaz en inglés (revisados manualmente)
