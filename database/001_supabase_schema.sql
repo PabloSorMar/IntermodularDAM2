@@ -214,3 +214,6 @@ on public.profiles
 for select
 to authenticated
 using (id = auth.uid());
+
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;

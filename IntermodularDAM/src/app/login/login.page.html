@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>VulnFollowUp · Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <main id="container" class="login-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Acceso por API REST (POST /api/auth/login)</ion-card-subtitle>
+        <ion-card-title>Iniciar sesión</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="iniciarSesion()" novalidate>
+          <ion-input
+            label="Correo electrónico"
+            labelPlacement="stacked"
+            type="email"
+            fill="outline"
+            autocomplete="email"
+            placeholder="admin@vulnfollowup.local"
+            formControlName="email"
+            class="field"
+          ></ion-input>
+
+          <ion-input
+            label="Contraseña"
+            labelPlacement="stacked"
+            type="password"
+            fill="outline"
+            autocomplete="current-password"
+            placeholder="Introduce tu contraseña"
+            formControlName="password"
+            class="field"
+          ></ion-input>
+
+          <ion-button type="submit" expand="block" [disabled]="form.invalid || cargando()" class="submit-btn">
+            @if (cargando()) {
+            <ion-spinner name="crescent" aria-label="Iniciando sesión"></ion-spinner>
+            } @else { Entrar }
+          </ion-button>
+        </form>
+
+        @if (resultado(); as res) {
+        <section
+          class="result-box"
+          [class.result-success]="res.autenticado"
+          [class.result-error]="!res.autenticado"
+          aria-live="polite"
+        >
+          @if (res.autenticado && usuario(); as user) {
+          <p class="result-title">Te has logeado con éxito</p>
+          <p class="result-detail">Usuario: <strong>{{ user.nombre_completo }}</strong> ({{ user.email }})</p>
+          <div class="role-row">
+            <span>Rol asignado:</span>
+            <ion-badge color="success">{{ user.rol }}</ion-badge>
+          </div>
+          <ion-button expand="block" fill="outline" color="medium" (click)="cerrarSesion()" class="logout-btn">
+            Cerrar sesión
+          </ion-button>
+          } @else {
+          <p class="result-title">No te has podido logear</p>
+          <p class="result-detail">{{ res.mensaje }}</p>
+          }
+        </section>
+        }
+      </ion-card-content>
+    </ion-card>
+  </main>
+</ion-content>

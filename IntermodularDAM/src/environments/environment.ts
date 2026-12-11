@@ -6,7 +6,7 @@ import type { AppEnvironment } from './environment.model';
 
 export const environment: AppEnvironment = {
   production: false,
-  apiBaseUrl: 'http://localhost:8080/api',
+  apiBaseUrl: '/api',
   supabase: {
     url: 'https://mbazxdioiaoupvfufbxs.supabase.co',
     publishableKey: 'sb_publishable_ffPl4i152t27lCpK08oRKA_5VhqvToC',
