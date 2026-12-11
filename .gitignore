@@ -1,4 +1,4 @@
-# Angular specific
+    # Angular specific
 /dist/
 /out-tsc/
 /tmp/
@@ -26,9 +26,11 @@ backend/certs/
 *.jks
 *.class
 *.jar
+!IntermodularDAM/android/gradle/wrapper/gradle-wrapper.jar
 *.war
 
-# OS files
+# IDE and OS files
+.idea/
 .DS_Store
 Thumbs.db
 

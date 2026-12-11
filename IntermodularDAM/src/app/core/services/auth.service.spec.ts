@@ -1,7 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { Capacitor } from '@capacitor/core';
 import { firstValueFrom } from 'rxjs';
+import { vi } from 'vitest';
 
 import { environment } from '../../../environments/environment';
 
@@ -69,5 +71,29 @@ describe('AuthService', () => {
     expect(result.mensaje).toContain('correo o contraseña incorrectos');
     expect(service.autenticado()).toBe(false);
     expect(service.usuario()).toBeNull();
+  });
+
+  it('should use the absolute API URL on native platforms', async () => {
+    const nativePlatform = vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
+    try {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [provideHttpClient(), provideHttpClientTesting()],
+      });
+
+      service = TestBed.inject(AuthService);
+      httpMock = TestBed.inject(HttpTestingController);
+      const loginPromise = firstValueFrom(service.login('admin@vulnfollowup.local', 'secret'));
+
+      const req = httpMock.expectOne(`${environment.nativeApiBaseUrl}/auth/login`);
+      expect(req.request.method).toBe('POST');
+      req.flush(
+        { autenticado: false, mensaje: 'No se ha podido iniciar sesión.' },
+        { status: 401, statusText: 'Unauthorized' },
+      );
+      await loginPromise;
+    } finally {
+      nativePlatform.mockRestore();
+    }
   });
 });

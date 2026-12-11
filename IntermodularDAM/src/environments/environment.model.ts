@@ -6,5 +6,6 @@ export interface SupabaseConfig {
 export interface AppEnvironment {
   production: boolean;
   apiBaseUrl: string;
+  nativeApiBaseUrl: string;
   supabase: SupabaseConfig;
 }

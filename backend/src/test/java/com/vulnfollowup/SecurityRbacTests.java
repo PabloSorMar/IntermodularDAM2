@@ -1,8 +1,11 @@
 package com.vulnfollowup;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -16,14 +19,18 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 class SecurityRbacTests {
 
   @Autowired private MockMvc mockMvc;
+  @Autowired private CorsConfigurationSource corsConfigurationSource;
 
   @MockitoBean private TokenVerifier tokenVerifier;
 
@@ -33,6 +40,24 @@ class SecurityRbacTests {
         .perform(get("/api/health"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.status").value("UP"));
+  }
+
+  @Test
+  void androidWebViewOriginIsAllowedByCors() throws Exception {
+    MockHttpServletRequest request = new MockHttpServletRequest();
+    request.setRequestURI("/api/auth/login");
+    CorsConfiguration cors = corsConfigurationSource.getCorsConfiguration(request);
+    assertThat(cors).isNotNull();
+    assertThat(cors.getAllowedOrigins()).contains("https://localhost");
+
+    mockMvc
+        .perform(
+            options("/api/auth/login")
+                .header(HttpHeaders.ORIGIN, "https://localhost")
+                .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
+                .header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "content-type"))
+        .andExpect(status().isOk())
+        .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "https://localhost"));
   }
 
   @Test
