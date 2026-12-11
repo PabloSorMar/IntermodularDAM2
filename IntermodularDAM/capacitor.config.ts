@@ -1,9 +1,14 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+const allowLocalHttp = process.env.CAPACITOR_DEV_HTTP === 'true';
+
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'IntermodularDAM',
-  webDir: 'www'
+  appId: 'com.vulnfollowup.app',
+  appName: 'VulnFollowUp',
+  webDir: 'www',
+  server: {
+    cleartext: allowLocalHttp,
+  },
 };
 
 export default config;

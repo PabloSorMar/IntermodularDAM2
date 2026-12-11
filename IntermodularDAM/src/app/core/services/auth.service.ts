@@ -1,5 +1,6 @@
 import { HttpClient, type HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { catchError, of, tap, type Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
@@ -24,7 +25,10 @@ export interface LoginResponse {
 })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly apiBaseUrl = environment.apiBaseUrl.replace(/\/+$/, '');
+  private readonly apiBaseUrl = (Capacitor.isNativePlatform()
+    ? environment.nativeApiBaseUrl
+    : environment.apiBaseUrl
+  ).replace(/\/+$/, '');
 
   private readonly usuarioState = signal<UsuarioSesion | null>(null);
   private readonly tokenState = signal<string | null>(null);
