@@ -7,6 +7,7 @@ const config: CapacitorConfig = {
   appName: 'VulnFollowUp',
   webDir: 'www',
   server: {
+    androidScheme: allowLocalHttp ? 'http' : 'https',
     cleartext: allowLocalHttp,
   },
 };

@@ -1,10 +1,11 @@
 package com.vulnfollowup.controller;
 
-import com.vulnfollowup.dao.DashboardJdbcDao;
-import com.vulnfollowup.dto.DashboardDtos.DashboardSummaryResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.vulnfollowup.dao.DashboardJdbcDao;
+import com.vulnfollowup.dto.DashboardDtos.DashboardSummaryResponse;
 
 @RestController
 @RequestMapping("/api/dashboard")

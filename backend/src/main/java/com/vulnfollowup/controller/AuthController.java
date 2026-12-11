@@ -1,11 +1,9 @@
 package com.vulnfollowup.controller;
 
-import com.vulnfollowup.entity.ProfileEntity;
-import com.vulnfollowup.repository.ProfileRepository;
-import com.vulnfollowup.security.AuthenticatedUser;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +19,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+
+import com.vulnfollowup.entity.ProfileEntity;
+import com.vulnfollowup.repository.ProfileRepository;
+import com.vulnfollowup.security.AuthenticatedUser;
 
 @RestController
 @RequestMapping("/api/auth")
