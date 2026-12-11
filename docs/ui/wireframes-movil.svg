@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="920" viewBox="0 0 1320 920">
+  <title>Wireframes móviles de VulnFollowUp</title>
+  <desc>Tres pantallas Android: inicio de sesión, listado de vulnerabilidades y detalle de remediación.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f3f5f8; }
+      .device { fill: #fff; stroke: #344054; stroke-width: 3; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .primary { fill: #173b63; }
+      .soft { fill: #e8eef5; }
+      .red { fill: #b42318; }
+      .amber { fill: #b54708; }
+      .green { fill: #067647; }
+      .title { font: 700 22px Arial, sans-serif; fill: #172b4d; }
+      .body { font: 16px Arial, sans-serif; fill: #344054; }
+      .small { font: 13px Arial, sans-serif; fill: #475467; }
+      .white { fill: #fff; }
+      .label { font: 700 16px Arial, sans-serif; fill: #172b4d; }
+    </style>
+  </defs>
+  <rect class="bg" width="1320" height="920"/>
+  <text class="title" x="48" y="46">VulnFollowUp · Wireframes Android</text>
+  <text class="small" x="48" y="72">Flujo propuesto: acceso → priorización → detalle y remediación</text>
+
+  <!-- Login -->
+  <g transform="translate(48 105)">
+    <rect class="device" width="360" height="760" rx="34"/>
+    <rect class="soft" x="128" y="16" width="104" height="10" rx="5"/>
+    <text class="title" x="28" y="82">VulnFollowUp</text>
+    <text class="small" x="28" y="110">Gestión de vulnerabilidades</text>
+    <rect class="panel" x="22" y="164" width="316" height="392" rx="18"/>
+    <text class="title" x="44" y="208">Iniciar sesión</text>
+    <text class="small" x="44" y="242">Acceso seguro a la plataforma</text>
+    <text class="label" x="44" y="294">Correo electrónico</text>
+    <rect class="device" x="42" y="308" width="276" height="50" rx="8" stroke-width="1"/>
+    <text class="small" x="56" y="339">usuario@empresa.com</text>
+    <text class="label" x="44" y="394">Contraseña</text>
+    <rect class="device" x="42" y="408" width="276" height="50" rx="8" stroke-width="1"/>
+    <text class="small" x="56" y="439">••••••••••</text>
+    <rect class="primary" x="42" y="482" width="276" height="52" rx="10"/>
+    <text class="white" x="157" y="515" font-family="Arial" font-size="16" font-weight="700">Entrar</text>
+    <text class="small" x="42" y="601">La autenticación se realiza en el backend.</text>
+    <text class="small" x="42" y="624">No almacenar contraseñas en el dispositivo.</text>
+    <rect class="soft" x="146" y="732" width="68" height="6" rx="3"/>
+  </g>
+
+  <!-- Vulnerability list -->
+  <g transform="translate(480 105)">
+    <rect class="device" width="360" height="760" rx="34"/>
+    <rect class="soft" x="128" y="16" width="104" height="10" rx="5"/>
+    <text class="title" x="24" y="78">Vulnerabilidades</text>
+    <text class="small" x="24" y="104">Vista de solo lectura · Analista</text>
+    <rect class="panel" x="22" y="132" width="316" height="48" rx="10"/>
+    <text class="small" x="40" y="162">Buscar por CVE o título   ⌕</text>
+    <rect class="soft" x="22" y="194" width="146" height="38" rx="18"/>
+    <text class="small" x="38" y="219">Severidad: Todas</text>
+    <rect class="soft" x="178" y="194" width="160" height="38" rx="18"/>
+    <text class="small" x="194" y="219">Estado: Abiertas</text>
+    <rect class="panel" x="22" y="252" width="316" height="116" rx="12"/>
+    <text class="label" x="40" y="282">CVE-2021-44228</text>
+    <text class="small" x="40" y="307">Apache Log4j2 · 10.0</text>
+    <rect class="red" x="40" y="323" width="94" height="26" rx="13"/>
+    <text class="white" x="54" y="341" font-family="Arial" font-size="12" font-weight="700">CRÍTICA</text>
+    <text class="small" x="268" y="341">›</text>
+    <rect class="panel" x="22" y="382" width="316" height="116" rx="12"/>
+    <text class="label" x="40" y="412">CVE-2024-50379</text>
+    <text class="small" x="40" y="437">Apache Tomcat · 9.8</text>
+    <rect class="red" x="40" y="453" width="94" height="26" rx="13"/>
+    <text class="white" x="54" y="471" font-family="Arial" font-size="12" font-weight="700">CRÍTICA</text>
+    <text class="small" x="268" y="471">›</text>
+    <rect class="panel" x="22" y="512" width="316" height="116" rx="12"/>
+    <text class="label" x="40" y="542">CVE-2024-10979</text>
+    <text class="small" x="40" y="567">PostgreSQL · 8.8</text>
+    <rect class="amber" x="40" y="583" width="78" height="26" rx="13"/>
+    <text class="white" x="53" y="601" font-family="Arial" font-size="12" font-weight="700">ALTA</text>
+    <text class="small" x="268" y="601">›</text>
+    <text class="small" x="24" y="677">Paginación · 1 de 4</text>
+    <rect class="soft" x="146" y="732" width="68" height="6" rx="3"/>
+  </g>
+
+  <!-- Detail -->
+  <g transform="translate(912 105)">
+    <rect class="device" width="360" height="760" rx="34"/>
+    <rect class="soft" x="128" y="16" width="104" height="10" rx="5"/>
+    <text class="small" x="24" y="70">‹ Volver al listado</text>
+    <text class="title" x="24" y="112">CVE-2021-44228</text>
+    <text class="body" x="24" y="144">Apache Log4j2 · JNDI</text>
+    <rect class="red" x="24" y="164" width="96" height="28" rx="14"/>
+    <text class="white" x="38" y="183" font-family="Arial" font-size="12" font-weight="700">CRÍTICA 10.0</text>
+    <rect class="panel" x="22" y="212" width="316" height="128" rx="12"/>
+    <text class="label" x="40" y="242">Estado de remediación</text>
+    <text class="body" x="40" y="271">Pendiente de remediación</text>
+    <text class="small" x="40" y="307">Activo: Servidor de aplicaciones Core</text>
+    <text class="label" x="24" y="384">Descripción</text>
+    <text class="small" x="24" y="410">Ejecución remota de código mediante</text>
+    <text class="small" x="24" y="430">búsqueda JNDI no controlada.</text>
+    <text class="label" x="24" y="474">Vector CVSS 3.1</text>
+    <rect class="panel" x="22" y="490" width="316" height="58" rx="8"/>
+    <text class="small" x="36" y="524">AV:N / AC:L / PR:N / UI:N / S:C</text>
+    <text class="label" x="24" y="586">Siguiente paso</text>
+    <rect class="primary" x="22" y="604" width="316" height="50" rx="10"/>
+    <text class="white" x="67" y="635" font-family="Arial" font-size="15" font-weight="700">Actualizar remediación</text>
+    <text class="small" x="24" y="690">Analista: guardar estado y evidencia</text>
+    <rect class="soft" x="146" y="732" width="68" height="6" rx="3"/>
+  </g>
+</svg>

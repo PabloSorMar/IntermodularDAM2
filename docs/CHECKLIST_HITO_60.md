@@ -37,21 +37,26 @@
 - [x] **Concurrencia**:
   - [x] Ejecución asíncrona en segundo plano con `ExecutorService` (`ConcurrencyConfig` + `POST /api/vulnerabilities/import?async=true` + `GET /api/vulnerabilities/import/{jobId}`)
   - [x] Protección documentada de recurso compartido frente a condiciones de carrera (`SharedImportMetrics` con `ReentrantLock` + `ConcurrentHashMap`, más control optimista `@Version` → `409 CONFLICT` en `PATCH /status`)
-- [ ] **Especificación de Casos de Uso y Diagramas de Flujo**:
-  - [ ] Especificación detallada de CU1–CU5 (actores, precondiciones, flujo principal, flujos alternativos y postcondiciones)
-  - [ ] Diagramas de flujo / actividad / secuencia obligatorios mostrando lógica de negocio, validaciones y manejo de errores
+- [x] **Especificación de Casos de Uso y Diagramas de Flujo** ([`CASOS_DE_USO_Y_DIAGRAMAS.md`](./CASOS_DE_USO_Y_DIAGRAMAS.md)):
+  - [x] Especificación detallada de CU1–CU5 (actores, precondiciones, flujo principal, flujos alternativos y postcondiciones)
+  - [x] Diagramas de flujo / actividad / secuencia mostrando lógica de negocio, validaciones y manejo de errores
 
 ---
 
 ## C. Pruebas y Avance Intermodular
 
-- [ ] **Colección de Postman exportada** en `docs/api/`:
-  - [ ] Login con los 3 roles (`ADMIN`, `ANALYST`, `VIEWER`)
-  - [ ] Alta y filtrado de activos y vulnerabilidades
-  - [ ] Importación JSON (válida y errónea con rollback)
-  - [ ] Rechazo de peticiones no autorizadas (`401`/`403`) y datos inválidos (`400`)
-- [ ] **Avance de clientes**:
+- [x] **Colección de Postman exportada** en [`api/`](./api/):
+  - [x] Login con los 3 roles (`ADMIN`, `ANALYST`, `VIEWER`) mediante variables sin credenciales reales
+  - [x] Alta y filtrado de activos y vulnerabilidades
+  - [x] Importación JSON (válida y errónea con comprobación del rollback)
+  - [x] Rechazo de peticiones no autorizadas (`401`/`403`) y datos inválidos (`400`); control optimista `409`
+- [x] **Avance de clientes**:
   - [x] Esqueleto funcional del cliente web/escritorio Ionic Angular con conexión inicial y login contra `/api/auth/login` *(actualizar a HTTPS al activar SSL)*
-  - [ ] Esqueleto funcional de la aplicación móvil Android (conexión inicial y login contra la API)
-- [ ] **Diseño UI/UX**: prototipo navegable o wireframes en **Figma** de las pantallas principales de la aplicación móvil
-- [ ] **Borradores estructurados de módulos transversales** (`docs/english/`, `docs/ipe/`, `docs/sge/`, `docs/digitalizacion/`, `docs/sostenibilidad/`)
+  - [x] Esqueleto Android Capacitor, login contra API y proyecto nativo en [`IntermodularDAM/android/`](../IntermodularDAM/android/) (URL nativa configurable; requiere certificado HTTPS válido y entorno Android para ejecutar)
+- [x] **Diseño UI/UX**: [prototipo móvil navegable](./ui/prototipo-movil.html) (navegación local con datos sintéticos) y [wireframes SVG](./ui/wireframes-movil.svg) importables en Figma
+- [x] **Borradores estructurados de módulos transversales**:
+  - [x] Inglés: [`english/PROJECT_BRIEF.md`](./english/PROJECT_BRIEF.md)
+  - [x] IPE: [`ipe/PLAN_EMPRESA_BORRADOR.md`](./ipe/PLAN_EMPRESA_BORRADOR.md)
+  - [x] SGE: [`sge/PROCESO_GESTION_PROVEEDORES.md`](./sge/PROCESO_GESTION_PROVEEDORES.md)
+  - [x] Digitalización: [`digitalizacion/ANALISIS_DIGITALIZACION_BORRADOR.md`](./digitalizacion/ANALISIS_DIGITALIZACION_BORRADOR.md)
+  - [x] Sostenibilidad: [`sostenibilidad/IMPACTO_SOSTENIBILIDAD_BORRADOR.md`](./sostenibilidad/IMPACTO_SOSTENIBILIDAD_BORRADOR.md)

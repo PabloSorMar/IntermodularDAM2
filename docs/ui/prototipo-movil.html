@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>VulnFollowUp · Prototipo móvil</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: #172b4d;
+        background: #e9eef4;
+        font-synthesis: none;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px 12px;
+      }
+      .prototype-note {
+        max-width: 390px;
+        margin: 0 auto 12px;
+        color: #475467;
+        font-size: 0.82rem;
+      }
+      .phone {
+        width: min(100%, 390px);
+        min-height: 780px;
+        margin: auto;
+        overflow: hidden;
+        border: 8px solid #172b4d;
+        border-radius: 32px;
+        background: #fff;
+        box-shadow: 0 16px 48px #10182830;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        padding: 12px 18px;
+        color: white;
+        background: #173b63;
+      }
+      header strong {
+        font-size: 1.05rem;
+      }
+      header span {
+        font-size: 0.72rem;
+        opacity: 0.9;
+      }
+      main {
+        padding: 22px 18px 34px;
+      }
+      h1 {
+        margin: 4px 0 8px;
+        font-size: 1.45rem;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+      }
+      p {
+        line-height: 1.45;
+      }
+      .muted {
+        color: #667085;
+        font-size: 0.88rem;
+      }
+      .field {
+        display: block;
+        margin: 20px 0 0;
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+      input,
+      select {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 7px;
+        padding: 10px 12px;
+        border: 1px solid #98a2b3;
+        border-radius: 9px;
+        background: white;
+        color: #172b4d;
+        font: inherit;
+      }
+      button {
+        min-height: 46px;
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 14px;
+        background: #173b63;
+        color: white;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #fdb022;
+        outline-offset: 2px;
+      }
+      .primary {
+        width: 100%;
+        margin-top: 24px;
+      }
+      .secondary {
+        background: #e8eef5;
+        color: #173b63;
+      }
+      .link {
+        padding: 8px 0;
+        background: transparent;
+        color: #175cd3;
+        text-align: left;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .toolbar button {
+        flex: 1;
+        min-height: 40px;
+        padding: 8px;
+      }
+      .card {
+        margin: 12px 0;
+        padding: 15px;
+        border: 1px solid #d0d5dd;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .card-button {
+        display: block;
+        width: 100%;
+        color: inherit;
+        text-align: left;
+      }
+      .card-button strong,
+      .card-button span {
+        display: block;
+      }
+      .card-button span {
+        margin-top: 6px;
+        color: #667085;
+        font-size: 0.86rem;
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 10px;
+        border-radius: 99px;
+        padding: 4px 10px;
+        background: #fee4e2;
+        color: #912018;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .badge.high {
+        background: #fef0c7;
+        color: #93370d;
+      }
+      .info {
+        padding: 12px;
+        border-radius: 10px;
+        background: #f2f4f7;
+      }
+      .info dt {
+        margin-top: 12px;
+        color: #667085;
+        font-size: 0.78rem;
+      }
+      .info dd {
+        margin: 3px 0 0;
+        font-size: 0.92rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="prototype-note">
+      <strong>Prototipo visual:</strong> navegación simulada, sin login real ni
+      conexión a la API.
+    </p>
+    <div class="phone">
+      <header>
+        <strong>VulnFollowUp</strong>
+        <span>PROTOTIPO</span>
+      </header>
+      <main>
+        <section id="login-screen" aria-labelledby="login-title">
+          <p class="muted">Gestión de vulnerabilidades · Android</p>
+          <h1 id="login-title">Iniciar sesión</h1>
+          <p class="muted">
+            Accede para consultar el estado de seguridad de tus activos.
+          </p>
+          <form id="login-form">
+            <label class="field" for="email"
+              >Correo electrónico
+              <input
+                id="email"
+                type="email"
+                autocomplete="username"
+                placeholder="usuario@empresa.com"
+                required
+              />
+            </label>
+            <label class="field" for="password"
+              >Contraseña
+              <input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                required
+              />
+            </label>
+            <button class="primary" type="submit">
+              Entrar en la demostración
+            </button>
+          </form>
+          <p class="muted">
+            La aplicación real valida las credenciales en el backend. Este
+            prototipo no las envía ni almacena.
+          </p>
+        </section>
+
+        <section id="list-screen" aria-labelledby="list-title" hidden>
+          <p class="muted">Sesión de demostración · ANALYST</p>
+          <h1 id="list-title">Vulnerabilidades</h1>
+          <label class="field" for="filter"
+            >Filtrar por severidad
+            <select id="filter">
+              <option value="all">Todas</option>
+              <option value="critical">Crítica</option>
+              <option value="high">Alta</option>
+            </select>
+          </label>
+          <div class="toolbar" aria-label="Filtros de estado">
+            <button class="secondary" type="button">Abiertas</button>
+            <button class="secondary" type="button">Pendientes</button>
+          </div>
+          <button
+            class="card card-button"
+            type="button"
+            data-open-detail="critical"
+            data-title="CVE-2021-44228"
+            data-severity="CRÍTICA"
+            data-score="10.0"
+            data-asset="Servidor de aplicaciones Core"
+            data-vector="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+            data-description="Ejecución remota de código mediante búsqueda JNDI no controlada."
+          >
+            <strong>CVE-2021-44228</strong>
+            <span>Apache Log4j2 · 10.0</span>
+            <span class="badge">CRÍTICA</span>
+          </button>
+          <button
+            class="card card-button"
+            type="button"
+            data-open-detail="critical"
+            data-title="CVE-2024-50379"
+            data-severity="CRÍTICA"
+            data-score="9.8"
+            data-asset="API de pagos"
+            data-vector="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            data-description="Condición de carrera TOCTOU en Apache Tomcat."
+          >
+            <strong>CVE-2024-50379</strong>
+            <span>Apache Tomcat · 9.8</span>
+            <span class="badge">CRÍTICA</span>
+          </button>
+          <button
+            class="card card-button"
+            type="button"
+            data-open-detail="high"
+            data-title="CVE-2024-10979"
+            data-severity="ALTA"
+            data-score="8.8"
+            data-asset="Base de datos PostgreSQL Clientes"
+            data-vector="CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+            data-description="Alteración de variables de entorno por usuario con permisos PL/Perl."
+          >
+            <strong>CVE-2024-10979</strong>
+            <span>PostgreSQL · 8.8</span>
+            <span class="badge high">ALTA</span>
+          </button>
+          <p class="muted">Datos sintéticos · Página 1 de 4</p>
+        </section>
+
+        <section id="detail-screen" aria-labelledby="detail-title" hidden>
+          <button class="link" id="back-to-list" type="button">
+            ‹ Volver al listado
+          </button>
+          <p class="muted">Detalle de vulnerabilidad</p>
+          <h1 id="detail-title">CVE-2021-44228</h1>
+          <p>Apache Log4j2 · JNDI</p>
+          <span class="badge" id="detail-severity">CRÍTICA · CVSS 10.0</span>
+          <dl class="info">
+            <dt>Estado</dt>
+            <dd id="current-status">Pendiente de remediación</dd>
+            <dt>Activo afectado</dt>
+            <dd id="detail-asset">Servidor de aplicaciones Core</dd>
+            <dt>Vector</dt>
+            <dd id="detail-vector">
+              CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+            </dd>
+            <dt>Descripción</dt>
+            <dd id="detail-description">
+              Ejecución remota de código mediante búsqueda JNDI no controlada.
+            </dd>
+          </dl>
+          <label class="field" for="next-status"
+            >Actualizar estado
+            <select id="next-status">
+              <option>PENDIENTE_REMEDIACION</option>
+              <option>RESUELTA</option>
+              <option>CERRADA</option>
+            </select>
+          </label>
+          <button class="primary" id="save-status" type="button">
+            Guardar en prototipo
+          </button>
+          <p id="prototype-message" class="muted" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+    <script>
+      const screens = ["login-screen", "list-screen", "detail-screen"];
+      const showScreen = (activeId) => {
+        for (const id of screens)
+          document.getElementById(id).hidden = id !== activeId;
+      };
+
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          showScreen("list-screen");
+        });
+      for (const button of document.querySelectorAll("[data-open-detail]")) {
+        button.addEventListener("click", () => {
+          document.getElementById("detail-title").textContent =
+            button.dataset.title;
+          document.getElementById("detail-severity").textContent =
+            `${button.dataset.severity} · CVSS ${button.dataset.score}`;
+          document.getElementById("detail-severity").className =
+            `badge${button.dataset.severity === "ALTA" ? " high" : ""}`;
+          document.getElementById("detail-asset").textContent =
+            button.dataset.asset;
+          document.getElementById("detail-vector").textContent =
+            button.dataset.vector;
+          document.getElementById("detail-description").textContent =
+            button.dataset.description;
+          showScreen("detail-screen");
+        });
+      }
+      document.getElementById("filter").addEventListener("change", (event) => {
+        for (const card of document.querySelectorAll("[data-open-detail]")) {
+          card.hidden =
+            event.target.value !== "all" &&
+            card.dataset.openDetail !== event.target.value;
+        }
+      });
+      document
+        .getElementById("back-to-list")
+        .addEventListener("click", () => showScreen("list-screen"));
+      document.getElementById("save-status").addEventListener("click", () => {
+        const status = document.getElementById("next-status").value;
+        document.getElementById("current-status").textContent =
+          status.replaceAll("_", " ");
+        document.getElementById("prototype-message").textContent =
+          "Cambio simulado; no se ha enviado al backend.";
+      });
+    </script>
+  </body>
+</html>
